@@ -554,8 +554,8 @@ function renderSpeakerChips() {
     const adminBadge = s.isAdmin ? '👑' : '';
     return `
       <div class="chip-option" oncontextmenu="return false;">
-        <input type="radio" name="speaker" id="speaker-${i}" value="${s.name}" required>
-        <label for="speaker-${i}" class="chip-label" data-speaker-index="${i}">${s.emoji} ${s.name} ${adminBadge}</label>
+        <input type="radio" name="speaker" id="speaker-${i}" required>
+        <label for="speaker-${i}" class="chip-label" data-speaker-index="${i}">${escapeHtml(s.emoji)} ${escapeHtml(s.name)} ${adminBadge}</label>
       </div>
     `;
   }).join('');
@@ -568,6 +568,9 @@ function renderSpeakerChips() {
   `;
 
   container.innerHTML = chips + addBtn;
+  container.querySelectorAll('input[name="speaker"]').forEach((input, index) => {
+    input.value = state.speakers[index].name;
+  });
 
   // 추가 버튼 이벤트
   document.getElementById('btn-add-speaker').addEventListener('click', addSpeaker);
@@ -605,7 +608,7 @@ function updateHomeSubtitle() {
 
   const admin = state.speakers.find(s => s.isAdmin);
   if (admin) {
-    el.innerHTML = `${admin.name}님네 가족의 소중한 대화를 기록하고<br>더 따뜻하게 소통해보아요! ✨`;
+    el.innerHTML = `${escapeHtml(admin.name)}님네 가족의 소중한 대화를 기록하고<br>더 따뜻하게 소통해보아요! ✨`;
   } else if (state.speakers.length > 0) {
     el.innerHTML = `우리 가족의 소중한 대화를 기록하고<br>더 따뜻하게 소통해보아요! ✨`;
   } else {
@@ -813,7 +816,7 @@ function updateIndividualStats() {
 
     return `
       <div class="speaker-stat-card">
-        <div class="speaker-stat-name">${stat.emoji} ${name}</div>
+        <div class="speaker-stat-name">${escapeHtml(stat.emoji)} ${escapeHtml(name)}</div>
         <div class="speaker-stat-total">${stat.total}<span class="unit">건</span></div>
         <div class="speaker-stat-meta">
           <div><span class="label">평균 강도:</span> ${avgScore}</div>
@@ -1123,7 +1126,7 @@ function updateRecordList() {
         </div>
         <div class="record-info">
           <div class="record-meta">
-            <span class="record-speaker">${record.발화자}</span>
+            <span class="record-speaker">${escapeHtml(record.발화자)}</span>
             <span>${datePart} ${timePart}</span>
           </div>
           <div class="record-content">${escapeHtml(record.내용)}</div>

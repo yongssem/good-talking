@@ -240,6 +240,36 @@ body::after {
   line-height: 1.6;
 }
 
+.home-updates {
+  margin-top: 16px;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.home-updates summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 700;
+  border-radius: inherit;
+}
+
+.home-updates summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.home-updates ul {
+  padding: 0 12px 12px 28px;
+}
+
+.home-updates li + li {
+  margin-top: 4px;
+}
+
 /* 큰 입력 버튼 (우아한 스타일) */
 .btn-record {
   width: 160px;
